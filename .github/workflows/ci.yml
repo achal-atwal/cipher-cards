@@ -1,10 +1,19 @@
 name: CI
 
+# Runs for every PR into main, even one that changes only Markdown files, so
+# a PR that must pass these checks is never left waiting for them. It does not
+# run again after merging: GitHub requires the branch to be up to date with
+# main before merging, so the PR's run already tested what lands on main.
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+  # Also runnable by hand from the Actions tab.
   workflow_dispatch:
+
+# The run's GitHub token may only read the code: it cannot push, tag or
+# change issues and PRs, even if a step misbehaves.
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -26,6 +35,9 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Do not leave the token in the checkout for later steps.
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
