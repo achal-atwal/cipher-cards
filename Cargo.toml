@@ -1,0 +1,139 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/dealer",
+    "crates/dealer-mental",
+    "crates/games/bhabhi",
+    "crates/games/bluff",
+    "crates/games/seep",
+    "crates/games/three-two-five",
+    "crates/net",
+    "crates/protocol",
+    "crates/registry",
+    "crates/session",
+    "apps/relay",
+    "apps/tui",
+    "tools/sim",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+repository = "https://github.com/achal-paytm/cardgames"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Apps only (`apps/tui`, `apps/relay`): error context in `main` (AGENTS.md: `anyhow` in apps, never libraries).
+anyhow = "1"
+# `net` only: implements libp2p's request-response `Codec` trait, which is declared with it;
+# already in the tree through libp2p.
+async-trait = "0.1"
+blake3 = { version = "1", default-features = false }
+cipher-cards-bhabhi = { path = "crates/games/bhabhi" }
+cipher-cards-bluff = { path = "crates/games/bluff" }
+cipher-cards-core = { path = "crates/core" }
+cipher-cards-dealer = { path = "crates/dealer" }
+cipher-cards-dealer-mental = { path = "crates/dealer-mental" }
+cipher-cards-net = { path = "crates/net" }
+cipher-cards-protocol = { path = "crates/protocol" }
+cipher-cards-registry = { path = "crates/registry" }
+cipher-cards-seep = { path = "crates/games/seep" }
+cipher-cards-session = { path = "crates/session" }
+cipher-cards-three-two-five = { path = "crates/games/three-two-five" }
+# `apps/tui` only, behind its optional `clipboard` feature: the system clipboard as a
+# fallback to OSC 52. Default features off (no image support); no Wayland data-control
+# backend (it adds about 75 crates; Wayland desktops reach it through XWayland), so Linux
+# uses the pure-Rust X11 backend.
+arboard = { version = "3", default-features = false }
+# `apps/tui` only, behind its optional `sound` feature: playback without decoders (the
+# sounds are tones made in code). cpal underneath links ALSA on Linux.
+rodio = { version = "0.23", default-features = false, features = ["playback"] }
+# Apps only: the flags of `apps/tui` (`--port`, `--profile`; architecture §11, §12) and
+# `apps/relay`. Default features
+# off; `std`, `derive`, `help`, `usage` and `error-context` give derived parsing and readable
+# errors without colour or terminal-width detection.
+clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
+# Ristretto255 group for mental poker; already in the tree through ed25519-dalek.
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "precomputed-tables", "zeroize"] }
+ed25519-dalek = { version = "2", features = ["serde"] }
+# `net` only: async I/O traits for the frame codec and stream combinators for the swarm;
+# already in the tree through libp2p.
+futures = { version = "0.3", default-features = false, features = ["std"] }
+# The session's dealer seed from the OS CSPRNG; already in the tree through proptest.
+getrandom = { version = "0.4", default-features = false }
+# `net` only: reads the system's DNS resolver settings (with a fallback, so LAN play never
+# fails on DNS) for libp2p's DNS transport; already in the tree through `libp2p-dns`, with
+# the same features.
+hickory-resolver = { version = "0.25.2", default-features = false, features = ["system-config"] }
+# `net` only: peer-to-peer transport (architecture §8, §12). QUIC and TCP + Noise + Yamux,
+# mDNS LAN discovery, ping heartbeats and request-response messaging; Ed25519 identities
+# are the room session keys. Internet play (M6): identify, AutoNAT, the relay client, DCUtR
+# hole punching and UPnP port mapping; room codes on the Kademlia DHT, bootstrapped from
+# `/dnsaddr` names through the DNS transport.
+libp2p = { version = "0.56", default-features = false, features = ["autonat", "dcutr", "dns", "ed25519", "identify", "kad", "macros", "mdns", "noise", "ping", "quic", "relay", "request-response", "tcp", "tokio", "upnp", "yamux"] }
+# Fiat–Shamir transcripts for mental-poker proofs; `std` off (it only pulls OS randomness
+# into rand_core, which the pure dealer never uses).
+merlin = { version = "3", default-features = false }
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+# Dev-only: property-based tests with shrinking. Default features (fork, timeout,
+# regex-based string strategies) are off; `std` keeps failure persistence and the runner.
+proptest = { version = "1", default-features = false, features = ["std"] }
+# `apps/tui` only: the terminal UI (architecture §9, §12). Its crossterm backend is re-exported
+# as `ratatui::crossterm`, so the app needs no direct crossterm dependency. Default features
+# off except `crossterm`.
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+# `apps/tui` tests only: the self-hostable relay (`apps/relay`) as an in-process relay and
+# DHT server for internet play.
+relay = { path = "apps/relay" }
+rand_chacha = { version = "0.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+# `net` and `apps/relay`: the async runtime libp2p runs on (architecture §12).
+tokio = { version = "1", default-features = false, features = ["macros", "rt", "sync", "time"] }
+# `net`, `apps/tui` and `apps/relay`: diagnostics (architecture §12). Events with explicit
+# fields under the redaction rule (`crates/net/CONTEXT.md`); already in the tree through
+# libp2p. Default features off: no `log` bridge and no `#[instrument]`.
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+# `net`'s optional `diagnostics` feature (the TUI's `--log <file>`), `apps/relay`'s
+# `--log <file>` and `net`'s log capture test: writes the events to the file, filtered by
+# `RUST_LOG`. `fmt` and `env-filter` only: no ANSI colours, no `log` bridge.
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "std"] }
+# Wipes dealer secrets on drop; already in the tree through ed25519-dalek.
+zeroize = { version = "1", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "warn"
+todo = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+
+# Signature checks and hashing dominate simulator tests; optimize just these dependencies in
+# debug/test builds (workspace crates stay unoptimized for fast rebuilds).
+[profile.dev.package.curve25519-dalek]
+opt-level = 3
+
+[profile.dev.package.ed25519-dalek]
+opt-level = 3
+
+[profile.dev.package.merlin]
+opt-level = 3
+
+[profile.dev.package.keccak]
+opt-level = 3
+
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.blake3]
+opt-level = 3

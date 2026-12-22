@@ -1,0 +1,21 @@
+[package]
+name = "cipher-cards-registry"
+description = "Compile-time list of the CipherCards game plugins, with their host options for frontends."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_registry"
+
+[dependencies]
+cipher-cards-bhabhi.workspace = true
+cipher-cards-bluff.workspace = true
+cipher-cards-core.workspace = true
+cipher-cards-seep.workspace = true
+cipher-cards-three-two-five.workspace = true
+
+[lints]
+workspace = true

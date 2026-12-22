@@ -1,0 +1,31 @@
+[package]
+name = "cipher-cards-dealer"
+description = "Dealer trait and shared dealing types; insecure seeded test dealer behind a feature."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_dealer"
+
+[features]
+# Exposes `InsecureTestDealer`: a seeded, central dealer that sees every card. NOT SECURE;
+# development, tests and the simulator only.
+insecure-test-dealer = ["dep:rand_chacha"]
+
+[dependencies]
+cipher-cards-core.workspace = true
+rand_chacha = { workspace = true, optional = true }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+cipher-cards-core = { workspace = true, features = ["test-support"] }
+cipher-cards-protocol = { workspace = true, features = ["test-support"] }
+postcard.workspace = true
+rand_chacha.workspace = true
+
+[lints]
+workspace = true

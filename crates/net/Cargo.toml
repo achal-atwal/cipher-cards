@@ -1,0 +1,50 @@
+[package]
+name = "cipher-cards-net"
+description = "libp2p networking for CipherCards rooms: LAN discovery, dialing, sequencing, heartbeats."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_net"
+
+[features]
+# `NodeSetup::fixed_seed` and `Node::hold_dealer`: deterministic dealers and withheld
+# dealer messages for tests.
+test-support = ["cipher-cards-session/test-support"]
+# `diagnostics::log_to_file`: the apps' `--log <file>` (`tracing-subscriber`).
+diagnostics = ["dep:tracing-subscriber"]
+
+[dependencies]
+async-trait.workspace = true
+blake3.workspace = true
+cipher-cards-core.workspace = true
+cipher-cards-protocol.workspace = true
+cipher-cards-session.workspace = true
+futures.workspace = true
+getrandom.workspace = true
+hickory-resolver.workspace = true
+libp2p.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber = { workspace = true, optional = true }
+zeroize.workspace = true
+
+[dev-dependencies]
+futures = { workspace = true, features = ["executor"] }
+cipher-cards-core = { workspace = true, features = ["test-support"] }
+cipher-cards-protocol = { workspace = true, features = ["test-support"] }
+cipher-cards-session = { workspace = true, features = ["test-support"] }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+# The log capture test (`tests/no_secrets_in_logs.rs`): records every event of a game.
+tracing-subscriber.workspace = true
+# Itself with `test-support` (fixed dealer seeds) and `diagnostics`, for the tests in
+# `tests/` and `diagnostics.rs`.
+cipher-cards-net = { path = ".", features = ["diagnostics", "test-support"] }
+
+[lints]
+workspace = true

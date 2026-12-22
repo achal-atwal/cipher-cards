@@ -1,0 +1,22 @@
+[package]
+name = "cipher-cards-seep"
+description = "Seep (Sweep): capture floor cards by value or sum, build houses of 9 to 13, bid, and score spades, aces, 10 of diamonds and sweeps."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_seep"
+
+[dependencies]
+cipher-cards-core.workspace = true
+postcard.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+cipher-cards-dealer = { workspace = true, features = ["insecure-test-dealer"] }
+
+[lints]
+workspace = true

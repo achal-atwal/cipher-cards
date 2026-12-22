@@ -1,0 +1,22 @@
+[package]
+name = "cipher-cards-bhabhi"
+description = "Bhabhi (Getaway, Thulla): follow suit or stop the trick with a thulla, shed every card, and do not be the last one holding cards."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_bhabhi"
+
+[dependencies]
+cipher-cards-core.workspace = true
+postcard.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+cipher-cards-dealer = { workspace = true, features = ["insecure-test-dealer"] }
+
+[lints]
+workspace = true

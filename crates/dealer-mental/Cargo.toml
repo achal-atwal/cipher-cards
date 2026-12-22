@@ -1,0 +1,28 @@
+[package]
+name = "cipher-cards-dealer-mental"
+description = "Trustless mental-poker dealer: ElGamal on Ristretto255 with a joint key and ZK proofs."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_dealer_mental"
+
+[dependencies]
+cipher-cards-core.workspace = true
+cipher-cards-dealer.workspace = true
+curve25519-dalek.workspace = true
+merlin.workspace = true
+postcard.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
