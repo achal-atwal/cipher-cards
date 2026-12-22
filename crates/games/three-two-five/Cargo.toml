@@ -1,0 +1,22 @@
+[package]
+name = "cipher-cards-three-two-five"
+description = "3-2-5 (Teen Do Paanch): three players, 30 cards and trick quotas of 5, 3 and 2; beating your quota earns tricks from those who fell short."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_three_two_five"
+
+[dependencies]
+cipher-cards-core.workspace = true
+postcard.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+cipher-cards-dealer = { workspace = true, features = ["insecure-test-dealer"] }
+
+[lints]
+workspace = true

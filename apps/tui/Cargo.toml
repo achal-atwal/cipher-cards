@@ -1,0 +1,49 @@
+[package]
+name = "tui"
+description = "Terminal client for CipherCards rooms, on the LAN and over the internet."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "cipher-cards"
+
+[[bin]]
+name = "cipher-cards"
+path = "src/main.rs"
+# Its doc comments are clap help text, not rustdoc; the library holds the documented API.
+doc = false
+
+[features]
+# The system clipboard as a fallback to the OSC 52 escape, for terminals that ignore it.
+clipboard = ["dep:arboard"]
+# Sound effects; off by default because on Linux it links ALSA (libasound2-dev to build).
+sound = ["dep:rodio"]
+
+[dependencies]
+anyhow.workspace = true
+arboard = { workspace = true, optional = true }
+rodio = { workspace = true, optional = true }
+cipher-cards-bhabhi.workspace = true
+cipher-cards-bluff.workspace = true
+cipher-cards-core.workspace = true
+cipher-cards-net = { workspace = true, features = ["diagnostics"] }
+cipher-cards-protocol.workspace = true
+cipher-cards-registry.workspace = true
+cipher-cards-seep.workspace = true
+cipher-cards-session.workspace = true
+cipher-cards-three-two-five.workspace = true
+clap.workspace = true
+postcard.workspace = true
+ratatui.workspace = true
+# The app's runtime runs the network swarm on worker threads next to the UI loop.
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+tracing.workspace = true
+
+[dev-dependencies]
+# Internet play tests: an in-process relay and DHT server, and its identity.
+libp2p.workspace = true
+relay.workspace = true
+
+[lints]
+workspace = true

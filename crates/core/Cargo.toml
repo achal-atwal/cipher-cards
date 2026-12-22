@@ -1,0 +1,27 @@
+[package]
+name = "cipher-cards-core"
+description = "Pure, deterministic card-game engine: cards, seats, GameRules, room state machine, action log."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "cipher_cards_core"
+
+[features]
+# Exposes `cipher_cards_core::testing` (the high-card test game) to other crates' tests.
+test-support = []
+
+[dependencies]
+blake3.workspace = true
+postcard.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
